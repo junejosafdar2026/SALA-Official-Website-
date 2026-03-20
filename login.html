@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In / Sign Up – SALA Academy</title>
+  <meta name="description" content="Create your free SALA Academy account or log in to access MCQs and lessons." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Login-page specific layout ──────────────────────── */
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+
+    .auth-page {
+      flex: 1;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Left decorative panel (hidden on small screens) */
+    .auth-panel-left {
+      flex: 1;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (max-width: 768px) { .auth-panel-left { display: none; } }
+
+    .auth-panel-left .panel-shapes { position: absolute; inset: 0; pointer-events: none; }
+    .auth-panel-left .ps {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .07;
+    }
+    .ps-1 { width: 500px; height: 500px; background: var(--gold); top: -160px; left: -120px; }
+    .ps-2 { width: 300px; height: 300px; background: #3a7bd5; bottom: -80px; right: -80px; }
+
+    .panel-content { position: relative; z-index: 1; text-align: center; max-width: 380px; }
+    .panel-content .brand-sala { font-size: 3rem; }
+    .panel-content .panel-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--cream);
+      margin: 20px 0 14px;
+      line-height: 1.2;
+    }
+    .panel-content p {
+      color: rgba(255,255,255,.6);
+      font-size: .92rem;
+      line-height: 1.75;
+    }
+    .panel-exams {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    .panel-exams .exam-badge { font-size: .72rem; }
+
+    /* Stats row */
+    .panel-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 32px;
+      justify-content: center;
+    }
+    .pstat {
+      text-align: center;
+    }
+    .pstat-num {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--gold);
+      font-weight: 900;
+    }
+    .pstat-label {
+      font-size: .7rem;
+      color: rgba(255,255,255,.45);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    /* Right: auth card panel */
+    .auth-panel-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      background: var(--cream);
+      flex: none;
+      width: min(480px, 100%);
+    }
+    @media (max-width: 768px) {
+      .auth-panel-right { width: 100%; background: var(--navy); }
+    }
+
+    /* On mobile, card sits on dark bg */
+    @media (max-width: 768px) {
+      .auth-card { max-width: 400px; margin-inline: auto; }
+    }
+
+    /* Auth notice banner (shown when redirected from a locked page) */
+    .auth-notice {
+      background: #fff8e6;
+      border: 1px solid var(--gold-muted);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: .84rem;
+      color: var(--navy-mid);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .auth-notice .notice-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+    /* Password toggle */
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 44px; width: 100%; }
+    .pw-toggle {
+      position: absolute;
+      right: 12px; top: 50%;
+      transform: translateY(-50%);
+      font-size: .85rem;
+      color: var(--text-light);
+      cursor: pointer;
+      user-select: none;
+    }
+    .pw-toggle:hover { color: var(--gold); }
+
+    /* T&C line */
+    .tc-line {
+      font-size: .78rem;
+      color: var(--text-light);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .tc-line a { color: var(--gold-muted); }
+    .tc-line a:hover { text-decoration: underline; }
+
+    /* Back link */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .82rem;
+      color: rgba(255,255,255,.45);
+      margin-bottom: 24px;
+      transition: color var(--transition);
+    }
+    .back-link:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<div class="auth-page">
+
+  <!-- ═══ LEFT PANEL ═══════════════════════════════════════ -->
+  <div class="auth-panel-left">
+    <div class="panel-shapes">
+      <div class="ps ps-1"></div>
+      <div class="ps ps-2"></div>
+    </div>
+    <div class="panel-content">
+      <span class="brand-sala">SALA</span>
+      <h2 class="panel-title">Your Exam<br />Success Starts<br />Here</h2>
+      <p>Structured MCQ practice and topic-wise lessons crafted for competitive exam success in Pakistan.</p>
+      <div class="panel-exams">
+        <span class="exam-badge">JST</span>
+        <span class="exam-badge">IBA</span>
+        <span class="exam-badge">STHP</span>
+        <span class="exam-badge">NTHP</span>
+      </div>
+      <div class="panel-stats">
+        <div class="pstat">
+          <div class="pstat-num">500+</div>
+          <div class="pstat-label">MCQs</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-num">29</div>
+          <div class="pstat-label">Topics</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-num">Free</div>
+          <div class="pstat-label">Always</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RIGHT PANEL — AUTH CARD ══════════════════════════ -->
+  <div class="auth-panel-right">
+    <div style="width:100%; max-width:420px;">
+
+      <!-- Back to home -->
+      <a href="index.html" class="back-link">← Back to Home</a>
+
+      <!-- Auth notice (shown when redirected) -->
+      <div class="auth-notice hidden" id="authNotice">
+        <span class="notice-icon">🔒</span>
+        <span>Please <strong>Sign Up</strong> or <strong>Log In</strong> to access MCQs and topic content.</span>
+      </div>
+
+      <div class="auth-card">
+        <!-- Logo -->
+        <div class="auth-logo">
+          <span class="brand-sala">SALA</span>
+          <p>Shah Abdul Latif Academy</p>
+        </div>
+
+        <!-- Tab switcher -->
+        <div class="auth-tabs" role="tablist">
+          <div class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" tabindex="0">Log In</div>
+          <div class="auth-tab"        id="tabSignup" role="tab" aria-selected="false" tabindex="0">Sign Up</div>
+        </div>
+
+        <!-- Status message -->
+        <div class="auth-message" id="authMessage" role="alert" aria-live="polite"></div>
+
+        <!-- ══ LOGIN FORM ══ -->
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" name="email"
+                   placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="loginPassword" name="password"
+                     placeholder="Your password" autocomplete="current-password" required />
+              <span class="pw-toggle" id="toggleLoginPw" aria-label="Show/hide password">👁</span>
+            </div>
+          </div>
+          <button type="submit" class="auth-submit" id="loginBtn">Log In</button>
+        </form>
+
+        <!-- ══ SIGNUP FORM ══ -->
+        <form class="auth-form hidden" id="signupForm" novalidate>
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" name="email"
+                   placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="signupPassword" name="password"
+                     placeholder="Create a password (min. 8 chars)" autocomplete="new-password"
+                     minlength="8" required />
+              <span class="pw-toggle" id="toggleSignupPw" aria-label="Show/hide password">👁</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signupConfirm">Confirm Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="signupConfirm" name="confirm"
+                     placeholder="Repeat password" autocomplete="new-password" required />
+              <span class="pw-toggle" id="toggleConfirmPw" aria-label="Show/hide password">👁</span>
+            </div>
+          </div>
+          <p class="tc-line">By signing up you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+          <button type="submit" class="auth-submit" id="signupBtn">Create Free Account</button>
+        </form>
+
+        <div class="auth-footer-note" id="authFooterNote">
+          Don't have an account?
+          <a href="#" id="switchToSignup">Sign up free →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script>
+/* ── Login page specific logic ────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  const params       = new URLSearchParams(window.location.search);
+  const mode         = params.get('mode');      /* 'signup' or null */
+  const reason       = params.get('reason');    /* 'auth-required' or null */
+  const redirectDest = params.get('redirect');  /* path to go after login */
+
+  /* Show notice if redirected from a locked resource */
+  if (reason === 'auth-required') {
+    document.getElementById('authNotice').classList.remove('hidden');
+  }
+
+  /* Auto-switch to Sign Up tab if ?mode=signup */
+  if (mode === 'signup') activateTab('signup');
+
+  /* ── Tab switching ──────────────────────────────────── */
+  const tabLogin   = document.getElementById('tabLogin');
+  const tabSignup  = document.getElementById('tabSignup');
+  const loginForm  = document.getElementById('loginForm');
+  const signupForm = document.getElementById('signupForm');
+  const footerNote = document.getElementById('authFooterNote');
+  const switchLink = document.getElementById('switchToSignup');
+  const msg        = document.getElementById('authMessage');
+
+  function activateTab(which) {
+    clearMessage();
+    if (which === 'signup') {
+      tabLogin.classList.remove('active');
+      tabSignup.classList.add('active');
+      loginForm.classList.add('hidden');
+      signupForm.classList.remove('hidden');
+      footerNote.innerHTML = 'Already have an account? <a href="#" id="switchToLogin">Log in →</a>';
+      document.getElementById('switchToLogin')?.addEventListener('click', (e) => {
+        e.preventDefault(); activateTab('login');
+      });
+      tabLogin.setAttribute('aria-selected','false');
+      tabSignup.setAttribute('aria-selected','true');
+    } else {
+      tabSignup.classList.remove('active');
+      tabLogin.classList.add('active');
+      signupForm.classList.add('hidden');
+      loginForm.classList.remove('hidden');
+      footerNote.innerHTML = 'Don\'t have an account? <a href="#" id="switchToSignup">Sign up free →</a>';
+      document.getElementById('switchToSignup')?.addEventListener('click', (e) => {
+        e.preventDefault(); activateTab('signup');
+      });
+      tabLogin.setAttribute('aria-selected','true');
+      tabSignup.setAttribute('aria-selected','false');
+    }
+  }
+
+  tabLogin.addEventListener('click',  () => activateTab('login'));
+  tabSignup.addEventListener('click', () => activateTab('signup'));
+  tabLogin.addEventListener('keydown',  (e) => { if (e.key === 'Enter' || e.key === ' ') activateTab('login'); });
+  tabSignup.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') activateTab('signup'); });
+  switchLink?.addEventListener('click', (e) => { e.preventDefault(); activateTab('signup'); });
+
+  /* ── Message helpers ────────────────────────────────── */
+  function showMessage(text, type = 'error') {
+    msg.textContent = text;
+    msg.className   = `auth-message ${type}`;
+  }
+  function clearMessage() {
+    msg.textContent = '';
+    msg.className   = 'auth-message';
+  }
+
+  /* ── Loading state ──────────────────────────────────── */
+  function setLoading(btn, loading, label) {
+    btn.disabled   = loading;
+    btn.innerHTML  = loading ? '<span class="spinner"></span> Please wait…' : label;
+  }
+
+  /* ── After successful auth ──────────────────────────── */
+  function handleSuccess(message) {
+    showMessage(message, 'success');
+    setTimeout(() => {
+      window.location.href = redirectDest
+        ? decodeURIComponent(redirectDest)
+        : 'index.html';
+    }, 1400);
+  }
+
+  /* ── LOGIN form submit ──────────────────────────────── */
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearMessage();
+    const email    = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const btn      = document.getElementById('loginBtn');
+
+    if (!email || !password) {
+      showMessage('Please fill in all fields.'); return;
+    }
+
+    setLoading(btn, true, 'Log In');
+    const { user, error } = await window.salaAuth.signIn(email, password);
+    setLoading(btn, false, 'Log In');
+
+    if (error) {
+      showMessage(friendlyError(error.message)); return;
+    }
+    handleSuccess('✓ Logged in successfully! Redirecting…');
+  });
+
+  /* ── SIGN UP form submit ────────────────────────────── */
+  signupForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearMessage();
+    const email    = document.getElementById('signupEmail').value.trim();
+    const password = document.getElementById('signupPassword').value;
+    const confirm  = document.getElementById('signupConfirm').value;
+    const btn      = document.getElementById('signupBtn');
+
+    if (!email || !password || !confirm) {
+      showMessage('Please fill in all fields.'); return;
+    }
+    if (password.length < 8) {
+      showMessage('Password must be at least 8 characters.'); return;
+    }
+    if (password !== confirm) {
+      showMessage('Passwords do not match.'); return;
+    }
+
+    setLoading(btn, true, 'Create Free Account');
+    const { user, error } = await window.salaAuth.signUp(email, password);
+    setLoading(btn, false, 'Create Free Account');
+
+    if (error) {
+      showMessage(friendlyError(error.message)); return;
+    }
+
+    /* Supabase may require email confirmation depending on project settings */
+    if (user?.identities?.length === 0) {
+      showMessage('This email is already registered. Please log in.', 'error'); return;
+    }
+    handleSuccess('✓ Account created! Check your email to confirm, then log in.');
+  });
+
+  /* ── Password visibility toggles ───────────────────── */
+  function makeToggle(toggleId, inputId) {
+    const toggle = document.getElementById(toggleId);
+    const input  = document.getElementById(inputId);
+    if (!toggle || !input) return;
+    toggle.addEventListener('click', () => {
+      const shown = input.type === 'text';
+      input.type  = shown ? 'password' : 'text';
+      toggle.textContent = shown ? '👁' : '🙈';
+    });
+  }
+  makeToggle('toggleLoginPw',  'loginPassword');
+  makeToggle('toggleSignupPw', 'signupPassword');
+  makeToggle('toggleConfirmPw','signupConfirm');
+
+  /* ── Friendly error messages ────────────────────────── */
+  function friendlyError(msg) {
+    const m = (msg || '').toLowerCase();
+    if (m.includes('invalid login') || m.includes('invalid credentials'))
+      return 'Incorrect email or password. Please try again.';
+    if (m.includes('email not confirmed'))
+      return 'Please confirm your email address before logging in.';
+    if (m.includes('user already registered') || m.includes('already been registered'))
+      return 'An account with this email already exists. Please log in.';
+    if (m.includes('password should be'))
+      return 'Password must be at least 8 characters long.';
+    if (m.includes('unable to validate email'))
+      return 'Please enter a valid email address.';
+    if (m.includes('rate limit'))
+      return 'Too many attempts. Please wait a moment and try again.';
+    return msg || 'Something went wrong. Please try again.';
+  }
+
+  /* ── Redirect already-logged-in users ──────────────── */
+  async function redirectIfLoggedIn() {
+    if (!window.supabaseClient) return;
+    const { data: { session } } = await window.supabaseClient.auth.getSession();
+    if (session) {
+      window.location.href = redirectDest
+        ? decodeURIComponent(redirectDest)
+        : 'index.html';
+    }
+  }
+  redirectIfLoggedIn();
+});
+</script>
+</body>
+</html>

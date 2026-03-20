@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SALA – Shah Abdul Latif Academy | By Safdar Junejo</title>
+  <meta name="description" content="Prepare for JST, IBA, STHP & NTHP competitive exams with expert-crafted MCQs and lessons." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container">
+      <a href="index.html" class="brand">
+        <span class="brand-sala">SALA</span>
+        <span class="brand-sub">Academy</span>
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">English ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="english/parts-of-speech.html" class="topic-link">Parts of Speech</a></li>
+            <li><a href="english/tenses.html" class="topic-link">Tenses</a></li>
+            <li><a href="english/subject-verb.html" class="topic-link">Subject-Verb Agreement</a></li>
+            <li><a href="english/articles.html" class="topic-link">Articles</a></li>
+            <li><a href="english/prepositions.html" class="topic-link">Prepositions</a></li>
+            <li><a href="english/modals.html" class="topic-link">Modals</a></li>
+            <li><a href="english/voice.html" class="topic-link">Active & Passive Voice</a></li>
+            <li><a href="english/narration.html" class="topic-link">Narration</a></li>
+            <li><a href="english/error-detection.html" class="topic-link">Error Detection</a></li>
+            <li><a href="english/synonyms.html" class="topic-link">Synonyms</a></li>
+            <li><a href="english/antonyms.html" class="topic-link">Antonyms</a></li>
+            <li><a href="english/comprehension.html" class="topic-link">Comprehension</a></li>
+            <li><a href="english/writing-skills.html" class="topic-link">Writing Skills</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">Maths ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="maths/numbers.html" class="topic-link">Numbers</a></li>
+            <li><a href="maths/fraction.html" class="topic-link">Fractions</a></li>
+            <li><a href="maths/ratio.html" class="topic-link">Ratio & Proportion</a></li>
+            <li><a href="maths/percentage.html" class="topic-link">Percentage</a></li>
+            <li><a href="maths/financial-arithmetic.html" class="topic-link">Financial Arithmetic</a></li>
+            <li><a href="maths/algebraic-expression.html" class="topic-link">Algebraic Expressions</a></li>
+            <li><a href="maths/factorization.html" class="topic-link">Factorization</a></li>
+            <li><a href="maths/linear-equation.html" class="topic-link">Linear Equations</a></li>
+            <li><a href="maths/quadratic-equation.html" class="topic-link">Quadratic Equations</a></li>
+            <li><a href="maths/inequalities.html" class="topic-link">Inequalities</a></li>
+            <li><a href="maths/function.html" class="topic-link">Functions</a></li>
+            <li><a href="maths/coordinate-geometry.html" class="topic-link">Coordinate Geometry</a></li>
+            <li><a href="maths/geometry.html" class="topic-link">Geometry</a></li>
+            <li><a href="maths/trigonometry.html" class="topic-link">Trigonometry</a></li>
+            <li><a href="maths/sets.html" class="topic-link">Sets</a></li>
+            <li><a href="maths/information-handling.html" class="topic-link">Information Handling</a></li>
+          </ul>
+        </li>
+        <li><a href="english-quiz.html" class="nav-link topic-link">English Quiz</a></li>
+        <li><a href="math-quiz.html" class="nav-link topic-link">Math Quiz</a></li>
+        <li><a href="updates.html" class="nav-link">Updates</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+
+        <!-- Auth buttons — toggled by app.js -->
+        <li class="nav-auth" id="navAuthGuest">
+          <a href="login.html" class="btn btn-outline-nav">Log In</a>
+          <a href="login.html?mode=signup" class="btn btn-accent-nav">Sign Up</a>
+        </li>
+        <li class="nav-auth nav-user hidden" id="navAuthUser">
+          <span class="user-email" id="navUserEmail"></span>
+          <button class="btn btn-outline-nav" id="navLogoutBtn">Log Out</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Auth wall modal -->
+  <div class="modal-overlay hidden" id="authModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">&#x2715;</button>
+      <div class="modal-icon">🔒</div>
+      <h2>Members Only</h2>
+      <p>Please <strong>Sign Up</strong> or <strong>Log In</strong> to access MCQs and topic lessons.</p>
+      <div class="modal-actions">
+        <a href="login.html?mode=signup" class="btn btn-accent">Sign Up Free</a>
+        <a href="login.html" class="btn btn-outline">Log In</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-text" data-animate="fadeUp">
+        <p class="hero-eyebrow">Your Gateway to Competitive Success</p>
+        <h1 class="hero-title">Shah Abdul Latif<br /><em>Academy</em></h1>
+        <p class="hero-tagline">By <strong>Safdar Junejo</strong></p>
+        <p class="hero-desc">
+          Master English &amp; Mathematics for <span class="tag">JST</span>
+          <span class="tag">IBA</span> <span class="tag">STHP</span>
+          <span class="tag">NTHP</span> with structured lessons, timed quizzes, and expert guidance.
+        </p>
+        <div class="hero-cta">
+          <a href="login.html?mode=signup" class="btn btn-hero-primary">Start Learning Free</a>
+          <a href="#subjects" class="btn btn-hero-ghost">Explore Topics ↓</a>
+        </div>
+      </div>
+      <div class="hero-visual" data-animate="fadeIn">
+        <div class="stat-card sc-1"><span class="sc-num">500+</span><span class="sc-label">MCQs</span></div>
+        <div class="stat-card sc-2"><span class="sc-num">29</span><span class="sc-label">Topics</span></div>
+        <div class="stat-card sc-3"><span class="sc-num">4</span><span class="sc-label">Exams Covered</span></div>
+        <div class="hero-badge">
+          <span>SALA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ EXAM TAGS ═══════════════════════════ -->
+  <section class="exams-strip">
+    <div class="container exams-inner">
+      <p class="exams-label">Preparation Covers</p>
+      <div class="exams-badges">
+        <span class="exam-badge">JST – Junior School Teacher</span>
+        <span class="exam-badge">IBA – Institute of Business Administration</span>
+        <span class="exam-badge">STHP – Sindh Teachers Hiring Policy</span>
+        <span class="exam-badge">NTHP – National Teachers Hiring Policy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ SUBJECTS ════════════════════════════ -->
+  <section class="subjects section" id="subjects">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Core Curriculum</p>
+        <h2 class="section-title">Choose Your Subject</h2>
+      </div>
+      <div class="subjects-grid">
+
+        <!-- English Card -->
+        <div class="subject-card" id="englishCard">
+          <div class="sc-accent sc-accent-eng"></div>
+          <div class="sc-icon">✍️</div>
+          <h3>English Grammar</h3>
+          <p>From parts of speech to narration and error detection — comprehensive coverage for every competitive exam.</p>
+          <ul class="topic-list">
+            <li><a href="english/parts-of-speech.html" class="topic-link">Parts of Speech</a></li>
+            <li><a href="english/tenses.html" class="topic-link">Tenses</a></li>
+            <li><a href="english/voice.html" class="topic-link">Active & Passive Voice</a></li>
+            <li><a href="english/narration.html" class="topic-link">Narration</a></li>
+            <li><a href="english/synonyms.html" class="topic-link">Synonyms & Antonyms</a></li>
+            <li class="more"><a href="english/subject-verb.html" class="topic-link">+8 more topics →</a></li>
+          </ul>
+          <a href="english-quiz.html" class="btn btn-card topic-link">Practice English Quiz →</a>
+        </div>
+
+        <!-- Maths Card -->
+        <div class="subject-card" id="mathCard">
+          <div class="sc-accent sc-accent-math"></div>
+          <div class="sc-icon">📐</div>
+          <h3>Mathematics</h3>
+          <p>Build a strong foundation from fractions and algebra through trigonometry and coordinate geometry.</p>
+          <ul class="topic-list">
+            <li><a href="maths/numbers.html" class="topic-link">Numbers & Fractions</a></li>
+            <li><a href="maths/percentage.html" class="topic-link">Percentage</a></li>
+            <li><a href="maths/algebraic-expression.html" class="topic-link">Algebraic Expressions</a></li>
+            <li><a href="maths/trigonometry.html" class="topic-link">Trigonometry</a></li>
+            <li><a href="maths/geometry.html" class="topic-link">Geometry</a></li>
+            <li class="more"><a href="maths/ratio.html" class="topic-link">+11 more topics →</a></li>
+          </ul>
+          <a href="math-quiz.html" class="btn btn-card topic-link">Practice Math Quiz →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FEATURES ════════════════════════════ -->
+  <section class="features section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Why SALA?</p>
+        <h2 class="section-title">Built for Exam Success</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="fi-icon">⚡</div>
+          <h4>Timed Quiz Engine</h4>
+          <p>Simulate real exam pressure with our built-in countdown timer and instant result analysis.</p>
+        </div>
+        <div class="feature-item">
+          <div class="fi-icon">📊</div>
+          <h4>Score Tracking</h4>
+          <p>Every quiz attempt is saved to your profile so you can monitor your progress over time.</p>
+        </div>
+        <div class="feature-item">
+          <div class="fi-icon">📱</div>
+          <h4>Mobile-First Design</h4>
+          <p>Study on any device — our interface is optimized for phones, tablets, and desktops alike.</p>
+        </div>
+        <div class="feature-item">
+          <div class="fi-icon">🎯</div>
+          <h4>Exam-Focused Content</h4>
+          <p>All questions are curated from past JST, IBA, STHP, and NTHP papers and patterns.</p>
+        </div>
+        <div class="feature-item">
+          <div class="fi-icon">🔄</div>
+          <h4>Regular Updates</h4>
+          <p>New MCQs and topics are added regularly to stay aligned with the latest exam syllabi.</p>
+        </div>
+        <div class="feature-item">
+          <div class="fi-icon">🛡️</div>
+          <h4>Secure & Private</h4>
+          <p>Your data is protected with Supabase-backed authentication and encrypted storage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CTA BANNER ══════════════════════════ -->
+  <section class="cta-banner">
+    <div class="container cta-inner">
+      <h2>Ready to crack your exam?</h2>
+      <p>Join hundreds of students already preparing with SALA Academy.</p>
+      <a href="login.html?mode=signup" class="btn btn-cta">Create Your Free Account →</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ══════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-sala">SALA</span>
+        <p>Shah Abdul Latif Academy<br /><small>By Safdar Junejo</small></p>
+      </div>
+      <div class="footer-links">
+        <h5>Platform</h5>
+        <a href="about.html">About</a>
+        <a href="updates.html">Updates</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+      </div>
+      <div class="footer-links">
+        <h5>Legal</h5>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+      <div class="footer-links">
+        <h5>Exams</h5>
+        <span>JST</span><span>IBA</span><span>STHP</span><span>NTHP</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="footerYear"></span> Shah Abdul Latif Academy — All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
